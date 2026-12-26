@@ -1,1 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Opening @spicytoontales...</title>
+  <style>
+    body {
+      margin: 0;
+      background: #0b0d12;
+      color: #fff;
+      font-family: Arial, sans-serif;
+      display: flex;
+      min-height: 100vh;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .box { max-width: 360px; }
+    a.btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 22px;
+      background: #ff0033;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+    p.small { opacity: 0.75; font-size: 13px; margin-top: 14px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>YouTube khul raha hai...</h2>
+    <p>Agar app apne aap na khule toh neeche tap karo.</p>
+    <a id="openBtn" class="btn" href="https://www.youtube.com/@spicytoontales">Open @spicytoontales</a>
+    <p class="small">Ya upar ⋮ se browser/app mein open karein.</p>
+  </div>
 
+  <script>
+    (function () {
+      const targetPath = "www.youtube.com/@spicytoontales";
+      const webUrl = "https://" + targetPath;
+      const ua = navigator.userAgent || "";
+      const isAndroid = /Android/i.test(ua);
+
+      const intentUrl =
+        "intent://" +
+        targetPath +
+        "#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=" +
+        encodeURIComponent(webUrl) +
+        ";end";
+
+      document.getElementById("openBtn").href = isAndroid ? intentUrl : webUrl;
+
+      setTimeout(function () {
+        window.location.href = isAndroid ? intentUrl : webUrl;
+      }, 250);
+    })();
+  </script>
+</body>
+</html>
